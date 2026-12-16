@@ -866,48 +866,67 @@
     box-shadow: 4px 4px 10px rgba(18, 10, 4, 0.35);
   }
 
-  /* Tucked-in Ex Libris bookmark (sibling of #book-rig inside 2D #book-stage) */
+  /* Full Ex Libris bookmark (peeks behind booklet, sits tucked in Pages 8-9, or rests aside on desk) */
   .bookmark-peek {
     position: absolute;
-    left: 702px;
-    top: -42px;
-    width: 108px;
-    height: 88px;
+    left: 665px;
+    top: -44px;
+    width: 150px;
+    height: 244px;
     background: none;
     border: none;
     padding: 0;
     cursor: pointer;
     z-index: 5;
-    transform: rotate(3.2deg);
-    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), top 360ms ease, left 360ms ease;
+    transform: rotate(3deg);
+    filter: drop-shadow(0 6px 12px rgba(18, 10, 4, 0.34));
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+                top 420ms cubic-bezier(0.22, 1, 0.36, 1),
+                left 420ms cubic-bezier(0.22, 1, 0.36, 1),
+                width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+                height 420ms cubic-bezier(0.22, 1, 0.36, 1),
+                filter 280ms ease;
   }
   .bookmark-peek:hover {
-    transform: rotate(2deg) translateY(-10px);
+    transform: rotate(1.8deg) translateY(-12px);
   }
   .bookmark-peek.on-front {
-    left: 1040px;
-    top: -40px;
+    left: 1020px;
+    top: -44px;
   }
   .bookmark-peek.on-back {
-    left: 520px;
-    top: -40px;
-    transform: rotate(-3.2deg);
+    left: 485px;
+    top: -44px;
+    transform: rotate(-3deg);
   }
-  .bookmark-peek.on-zoom {
-    top: -26px;
-    left: 702px;
+  .bookmark-peek.on-back:hover {
+    transform: rotate(-1.8deg) translateY(-12px);
+  }
+  .bookmark-peek.on-murdoku-tucked {
+    left: 628px;
+    top: 108px;
+    width: 224px;
+    height: 364px;
     z-index: 35;
+    transform: rotate(2.8deg);
+    filter: drop-shadow(0 14px 26px rgba(18, 10, 4, 0.38));
   }
-  .bookmark-peek.on-zoom:hover {
-    transform: rotate(1.5deg) translateY(8px);
+  .bookmark-peek.on-murdoku-tucked:hover {
+    transform: rotate(1.2deg) translateY(-10px) scale(1.02);
+    filter: drop-shadow(0 20px 34px rgba(18, 10, 4, 0.45));
   }
-  .bookmark-peek.on-front.on-zoom {
-    left: 1040px;
-    top: -22px;
+  .bookmark-peek.on-murdoku-aside {
+    left: -178px;
+    top: 530px;
+    width: 162px;
+    height: 263px;
+    z-index: 35;
+    transform: rotate(-4deg);
+    filter: drop-shadow(0 10px 20px rgba(18, 10, 4, 0.44));
   }
-  .bookmark-peek.on-back.on-zoom {
-    left: 520px;
-    top: -22px;
+  .bookmark-peek.on-murdoku-aside:hover {
+    transform: rotate(-2deg) translateY(-8px) scale(1.03);
+    filter: drop-shadow(0 16px 28px rgba(18, 10, 4, 0.52));
   }
 
   /* 8 Physical Leaves */
@@ -1772,27 +1791,21 @@
       <div id="stack-left" class="paper-stack paper-stack-left hidden-stack" aria-hidden="true"><span class="stack-gap"></span></div>
       <div id="stack-right" class="paper-stack paper-stack-right" aria-hidden="true"><span class="stack-gap"></span></div>
       
-    <button id="bookmark-peek" class="bookmark-peek on-front" type="button" title="Pull out bookmark" aria-label="Pull out Ex Libris bookmark">
-      <svg viewBox="0 0 112 92" width="108" height="88" xmlns="http://www.w3.org/2000/svg">
-        <path d="M21 17 L97 17 Q101 17 101 21 L101 92 L17 92 L17 21 Q17 17 21 17 Z" fill="rgba(22,12,4,0.28)"/>
-        <g>
-          <!-- Cream Cardstock Tab -->
-          <path d="M18 14 L94 14 Q98 14 98 18 L98 92 L14 92 L14 18 Q14 14 18 14 Z"
-                fill="#F7F0DF" stroke="#8C7B63" stroke-width="1.6"/>
-          <rect x="20" y="20" width="72" height="72" fill="none" stroke="#C5B69D" stroke-width="1" stroke-dasharray="3 2"/>
-          <!-- Punched Eyelet -->
-          <circle cx="56" cy="31" r="6" fill="#2C1D11" stroke="#B6996A" stroke-width="1.8"/>
-          <!-- Peeking Ex Libris title + star above first I -->
-          <path d="M0,-3.6 Q1.01,-1.01 3.6,0 Q1.01,1.01 0,3.6 Q-1.01,1.01 -3.6,0 Q-1.01,-1.01 0,-3.6 Z" transform="translate(50.5,49.5) rotate(5)" fill="#251F1B"/>
-          <text x="56" y="64" text-anchor="middle" font-family="Georgia, serif" font-style="italic"
-                font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#4B3E31">EX LIBRIS</text>
-          <!-- Crimson Thread Tassel Loop -->
-          <path d="M56 30 C44 10, 32 4, 24 14 C18 22, 30 34, 48 31"
-                fill="none" stroke="#B62824" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M56 30 C64 8, 78 2, 86 12 C91 20, 79 34, 58 31"
-                fill="none" stroke="#9B1F1B" stroke-width="2.4" stroke-linecap="round"/>
-        </g>
-      </svg>
+    <button id="bookmark-peek" class="bookmark-peek on-front" type="button" title="Click to inspect bookmark" aria-label="Pull out Ex Libris bookmark">
+      <svg viewBox="0 0 320 520" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2" width="316" height="516" rx="14" fill="#F8F1E1" stroke="#B5A48B" stroke-width="2"/>
+  <rect x="14" y="14" width="292" height="492" rx="9" fill="none" stroke="#2D241E" stroke-width="1.8"/>
+  <rect x="20" y="20" width="280" height="480" rx="6" fill="none" stroke="#8C7B63" stroke-width="1" stroke-dasharray="4 3"/>
+  <circle cx="160" cy="46" r="9.5" fill="#2A1B10" stroke="#B6996A" stroke-width="2.5"/>
+  <path d="M160 44 C138 14, 118 6, 108 18 C100 28, 120 46, 152 46" fill="none" stroke="#B62824" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M160 44 C180 12, 202 6, 212 18 C219 28, 198 46, 166 46" fill="none" stroke="#9A1F1B" stroke-width="3.2" stroke-linecap="round"/>
+  
+            <!-- Sultan's 1-to-1 hand-drawn EX LIBRIS, stars, moon+reader & ten_ft_tall -->
+            <image href="assets/ex_libris_ring.png" x="20" y="128" width="280" height="280"
+                   preserveAspectRatio="xMidYMid meet"/>
+  <line x1="76" y1="452" x2="244" y2="452" stroke="#8C7B63" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="160" y="482" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" letter-spacing="2" fill="#8C7B63">18 &middot; XII</text>
+</svg>
     </button>
       <div id="book-rig">
         
@@ -5095,28 +5108,19 @@
         <!-- FRONT: Hand-drawn Ex Libris / ten_ft_tall Circular Seal -->
         <div class="bm-face bm-front">
           <svg viewBox="0 0 320 520" width="320" height="520" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="2" width="316" height="516" rx="14" fill="#F8F1E1" stroke="#B5A48B" stroke-width="2"/>
-            <rect x="14" y="14" width="292" height="492" rx="9" fill="none" stroke="#2D241E" stroke-width="1.8"/>
-            <rect x="20" y="20" width="280" height="480" rx="6" fill="none" stroke="#8C7B63" stroke-width="1" stroke-dasharray="4 3"/>
-
-            <!-- Punched hole & crimson thread loop -->
-            <circle cx="160" cy="46" r="9.5" fill="#2A1B10" stroke="#B6996A" stroke-width="2.5"/>
-            <path d="M160 44 C138 14, 118 6, 108 18 C100 28, 120 46, 152 46"
-                  fill="none" stroke="#B62824" stroke-width="3.6" stroke-linecap="round"/>
-            <path d="M160 44 C180 12, 202 6, 212 18 C219 28, 198 46, 166 46"
-                  fill="none" stroke="#9A1F1B" stroke-width="3.2" stroke-linecap="round"/>
-
-            <!-- Custom circular Ex Libris / ten_ft_tall emblem -->
-            
+  <rect x="2" y="2" width="316" height="516" rx="14" fill="#F8F1E1" stroke="#B5A48B" stroke-width="2"/>
+  <rect x="14" y="14" width="292" height="492" rx="9" fill="none" stroke="#2D241E" stroke-width="1.8"/>
+  <rect x="20" y="20" width="280" height="480" rx="6" fill="none" stroke="#8C7B63" stroke-width="1" stroke-dasharray="4 3"/>
+  <circle cx="160" cy="46" r="9.5" fill="#2A1B10" stroke="#B6996A" stroke-width="2.5"/>
+  <path d="M160 44 C138 14, 118 6, 108 18 C100 28, 120 46, 152 46" fill="none" stroke="#B62824" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M160 44 C180 12, 202 6, 212 18 C219 28, 198 46, 166 46" fill="none" stroke="#9A1F1B" stroke-width="3.2" stroke-linecap="round"/>
+  
             <!-- Sultan's 1-to-1 hand-drawn EX LIBRIS, stars, moon+reader & ten_ft_tall -->
             <image href="assets/ex_libris_ring.png" x="20" y="128" width="280" height="280"
                    preserveAspectRatio="xMidYMid meet"/>
-
-            <!-- Subtle birthday date mark at foot -->
-            <line x1="76" y1="452" x2="244" y2="452" stroke="#8C7B63" stroke-width="1.2" stroke-dasharray="3 2"/>
-            <text x="160" y="482" text-anchor="middle" font-family="Georgia, serif" font-size="10.5"
-                  letter-spacing="2" fill="#8C7B63">18 &middot; XII</text>
-          </svg>
+  <line x1="76" y1="452" x2="244" y2="452" stroke="#8C7B63" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="160" y="482" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" letter-spacing="2" fill="#8C7B63">18 &middot; XII</text>
+</svg>
         </div>
 
         <!-- BACK: Handwritten careaimat.github.io/________ -->
@@ -5182,6 +5186,8 @@
     <button class="hud-btn murdoku-chip" type="button" data-mtool="X" title="Eliminate X (X)">&times;</button>
     <button class="hud-btn murdoku-chip" type="button" data-mtool="ERASE" title="Erase tile (E)">Erase</button>
     <button id="murdoku-clear-btn" class="hud-btn murdoku-chip" type="button" title="Clear Murdoku map &amp; scratchpad">&#8634;</button>
+    <span class="hud-sep"></span>
+    <button id="btn-murdoku-bookmark" class="hud-btn" type="button" title="Inspect Ex Libris bookmark">Bookmark</button>
   </div>
 
   <span class="hud-sep"></span>
@@ -5264,7 +5270,7 @@
         saboteur: "",
       },
       wear: { written: 0, erased: 0 }, // pencil gets shorter, eraser wears down
-      ui: { bmFlipped: false },
+      ui: { bmFlipped: false, bmSetAside: false },
       updatedAt: 0,
     };
   }
@@ -5297,6 +5303,7 @@
     }
     if (parsed.ui) {
       base.ui.bmFlipped = Boolean(parsed.ui.bmFlipped);
+      base.ui.bmSetAside = Boolean(parsed.ui.bmSetAside);
     }
     base.updatedAt = Number(parsed.updatedAt) || 0;
     return base;
@@ -5459,6 +5466,7 @@
   const stackHitLeftEl = document.getElementById("stack-hit-left");
   const stackHitRightEl = document.getElementById("stack-hit-right");
   const bmHintEl = document.getElementById("bm-hint");
+  const btnMurdokuBmEl = document.getElementById("btn-murdoku-bookmark");
 
   const leaves = Array.from({ length: 8 }, (_, i) => {
     const el = document.getElementById("leaf-" + i);
@@ -5578,10 +5586,8 @@
     const isMurdokuSpread = spreadIdx === 4;
     const isFullZoom = (isMurdokuSpread && manualZoomOverride !== "desk") || manualZoomOverride === "close";
 
-    // Bookmark peek layering & position (always visible inside viewport!)
-    bmPeekEl.classList.toggle("on-front", spreadIdx === 0);
-    bmPeekEl.classList.toggle("on-back", spreadIdx === 8);
-    bmPeekEl.classList.toggle("on-zoom", isFullZoom);
+    // Bookmark pose: tucked full in Pages 8-9 until inspected, then moves aside on desk; peeks behind otherwise
+    updateBookmarkPose(spreadIdx);
 
     // HUD updates
     hudLabelEl.textContent = SPREAD_NAMES[spreadIdx];
@@ -5907,7 +5913,19 @@
     }
   });
 
+  function updateBookmarkPose(spreadIdx) {
+    const isMurdoku = spreadIdx === 4;
+    bmPeekEl.classList.toggle("on-front", spreadIdx === 0);
+    bmPeekEl.classList.toggle("on-back", spreadIdx === 8);
+    bmPeekEl.classList.toggle("on-murdoku-tucked", isMurdoku && !state.ui.bmSetAside);
+    bmPeekEl.classList.toggle("on-murdoku-aside", isMurdoku && state.ui.bmSetAside);
+  }
   function openBookmarkModal() {
+    if (currentSpread === 4 && !state.ui.bmSetAside) {
+      state.ui.bmSetAside = true;
+      saveState();
+      updateBookmarkPose(currentSpread);
+    }
     bmModalEl.hidden = false;
     bmCardEl.classList.remove("flipped");
     bmHintEl.classList.toggle("gone", state.ui.bmFlipped);
@@ -5935,6 +5953,7 @@
     }
   }
   bmPeekEl.addEventListener("click", openBookmarkModal);
+  if (btnMurdokuBmEl) btnMurdokuBmEl.addEventListener("click", openBookmarkModal);
   bmCardEl.addEventListener("click", (e) => {
     e.stopPropagation();
     flipBookmark();
@@ -6844,6 +6863,16 @@
   updatePencilWear();
   syncRestingLeaves();
   updateCameraAndBookPose(0, true);
+
+  const qs = new URLSearchParams(location.search);
+  const qSpread = qs.get("spread");
+  if (qSpread !== null && !isNaN(Number(qSpread))) {
+    if (qs.get("aside") === "1") state.ui.bmSetAside = true;
+    currentSpread = Math.max(0, Math.min(8, Number(qSpread)));
+    targetSpread = currentSpread;
+    syncRestingLeaves();
+    updateCameraAndBookPose(currentSpread, true);
+  }
 
   if (navigator.storage && navigator.storage.persist) {
     navigator.storage.persist().catch(() => {});
