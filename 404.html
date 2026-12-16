@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Page not found</title>
+<script>
+  // Typo safety net for the careaimat.github.io user site.
+  // GitHub Pages paths can be case-sensitive, so /KALLISTI/ or /Kallisti would 404.
+  // If the address only differs by capitals, stray spaces or doubled slashes, go to the tidied lowercase address.
+  (function () {
+    var decoded;
+    try { decoded = decodeURIComponent(window.location.pathname); } catch (e) { return; }
+    var tidy = decoded.replace(/\s+/g, "").replace(/\/{2,}/g, "/").toLowerCase();
+    // Once tidied, a second 404 lands here with tidy === decoded, so this can never loop.
+    if (tidy !== decoded) {
+      window.location.replace(tidy + window.location.search + window.location.hash);
+    }
+  })();
+</script>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    background: #F5EFE2; color: #5C5043;
+    font-family: Georgia, 'Times New Roman', serif; font-style: italic;
+  }
+</style>
+</head>
+<body>
+  <p>Nothing written on this page.</p>
+</body>
+</html>
