@@ -1782,8 +1782,9 @@
           <rect x="20" y="20" width="72" height="72" fill="none" stroke="#C5B69D" stroke-width="1" stroke-dasharray="3 2"/>
           <!-- Punched Eyelet -->
           <circle cx="56" cy="31" r="6" fill="#2C1D11" stroke="#B6996A" stroke-width="1.8"/>
-          <!-- Subtle hand-drawn flourish peeking -->
-          <text x="56" y="62" text-anchor="middle" font-family="Georgia, serif" font-style="italic"
+          <!-- Peeking Ex Libris title + star above first I -->
+          <path d="M0,-3.6 Q1.01,-1.01 3.6,0 Q1.01,1.01 0,3.6 Q-1.01,1.01 -3.6,0 Q-1.01,-1.01 0,-3.6 Z" transform="translate(50.5,49.5) rotate(5)" fill="#251F1B"/>
+          <text x="56" y="64" text-anchor="middle" font-family="Georgia, serif" font-style="italic"
                 font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#4B3E31">EX LIBRIS</text>
           <!-- Crimson Thread Tassel Loop -->
           <path d="M56 30 C44 10, 32 4, 24 14 C18 22, 30 34, 48 31"
@@ -5091,7 +5092,7 @@
   <div id="bookmark-modal" class="bookmark-modal" hidden aria-hidden="true" role="dialog" aria-label="Ex Libris Bookmark">
     <div class="bm-stage">
       <div id="bm-card" class="bm-card" tabindex="0" role="button" aria-label="Flip bookmark">
-        <!-- FRONT: Hand-drawn Ex Libris Seal -->
+        <!-- FRONT: Hand-drawn Ex Libris / ten_ft_tall Circular Seal -->
         <div class="bm-face bm-front">
           <svg viewBox="0 0 320 520" width="320" height="520" xmlns="http://www.w3.org/2000/svg">
             <rect x="2" y="2" width="316" height="516" rx="14" fill="#F8F1E1" stroke="#B5A48B" stroke-width="2"/>
@@ -5105,56 +5106,14 @@
             <path d="M160 44 C180 12, 202 6, 212 18 C219 28, 198 46, 166 46"
                   fill="none" stroke="#9A1F1B" stroke-width="3.2" stroke-linecap="round"/>
 
-            <!-- Title -->
-            <text x="160" y="98" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
-                  font-size="23" font-weight="700" letter-spacing="4.5" fill="#251F1B">EX LIBRIS</text>
-            <line x1="92" y1="110" x2="228" y2="110" stroke="#B85642" stroke-width="2" stroke-linecap="round"/>
+            <!-- Custom circular Ex Libris / ten_ft_tall emblem -->
+            
+            <!-- Sultan's 1-to-1 hand-drawn EX LIBRIS, stars, moon+reader & ten_ft_tall -->
+            <image href="assets/ex_libris_ring.png" x="20" y="128" width="280" height="280"
+                   preserveAspectRatio="xMidYMid meet"/>
 
-            <!-- Hand-drawn olive wreath & curled cat atop stacked books -->
-            <g transform="translate(160, 268)" fill="none" stroke="#251F1B" stroke-linecap="round" stroke-linejoin="round">
-              <!-- Outer sketch ring -->
-              <circle cx="0" cy="0" r="96" stroke="#A6967D" stroke-width="1.3" stroke-dasharray="5 4"/>
-              <!-- Left olive branch -->
-              <path d="M-12 82 C-66 68, -86 18, -76 -36 C-68 -66, -42 -84, -18 -90" stroke="#4D683D" stroke-width="2.2"/>
-              <ellipse cx="-62" cy="48" rx="9" ry="4.5" transform="rotate(-35 -62 48)" fill="#89A875" stroke="#3B4F2E" stroke-width="1.3"/>
-              <ellipse cx="-78" cy="14" rx="9.5" ry="4.5" transform="rotate(-12 -78 14)" fill="#89A875" stroke="#3B4F2E" stroke-width="1.3"/>
-              <ellipse cx="-76" cy="-24" rx="9" ry="4.5" transform="rotate(18 -76 -24)" fill="#89A875" stroke="#3B4F2E" stroke-width="1.3"/>
-              <ellipse cx="-56" cy="-58" rx="8.5" ry="4.2" transform="rotate(42 -56 -58)" fill="#89A875" stroke="#3B4F2E" stroke-width="1.3"/>
-              <!-- Right olive branch -->
-              <path d="M12 82 C66 68, 86 18, 76 -36 C68 -66, 42 -84, 18 -90" stroke="#4D683D" stroke-width="2.2"/>
-              <ellipse cx="62" cy="48" rx="9" ry="4.5" transform="rotate(35 62 48)" fill="#89A875" stroke="#3B4F2E" stroke-width="1.3"/>
-              <ellipse cx="78" cy="14" rx="9.5" ry="4.5" transform="rotate(12 78 14)" fill="#89A875" stroke="#3B4F2E" stroke-width="1.3"/>
-              <ellipse cx="76" cy="-24" rx="9" ry="4.5" transform="rotate(-18 76 -24)" fill="#89A875" stroke="#3B4F2E" stroke-width="1.3"/>
-              <ellipse cx="56" cy="-58" rx="8.5" ry="4.2" transform="rotate(-42 56 -58)" fill="#89A875" stroke="#3B4F2E" stroke-width="1.3"/>
-
-              <!-- Stacked Books -->
-              <rect x="-46" y="34" width="92" height="18" rx="3" fill="#E8D8B8" stroke="#251F1B" stroke-width="2.2"/>
-              <line x1="-38" y1="43" x2="36" y2="43" stroke="#8C7B63" stroke-width="1.2"/>
-              <rect x="-38" y="16" width="76" height="18" rx="3" fill="#D5A695" stroke="#251F1B" stroke-width="2.2"/>
-              <line x1="-30" y1="25" x2="28" y2="25" stroke="#7A4439" stroke-width="1.2"/>
-
-              <!-- Doodle Cat sitting on the books -->
-              <path d="M-20 16 C-26 -8, -16 -26, 0 -26 C16 -26, 24 -8, 20 16 Z" fill="#FFFDF8" stroke="#251F1B" stroke-width="2.2"/>
-              <!-- Tail curled -->
-              <path d="M18 14 C38 14, 42 -6, 30 -12" stroke="#251F1B" stroke-width="2.4"/>
-              <!-- Cat Head & Ears -->
-              <circle cx="0" cy="-34" r="18" fill="#FFFDF8" stroke="#251F1B" stroke-width="2.2"/>
-              <polygon points="-14,-44 -17,-62 -3,-50" fill="#FFFDF8" stroke="#251F1B" stroke-width="2.2"/>
-              <polygon points="14,-44 17,-62 3,-50" fill="#FFFDF8" stroke="#251F1B" stroke-width="2.2"/>
-              <!-- Cute sleepy eyes & nose -->
-              <path d="M-9 -35 Q-6 -38 -3 -35" stroke="#251F1B" stroke-width="1.8"/>
-              <path d="M3 -35 Q6 -38 9 -35" stroke="#251F1B" stroke-width="1.8"/>
-              <circle cx="0" cy="-30" r="1.6" fill="#B85642"/>
-              <!-- Whiskers -->
-              <path d="M-21 -32 L-13 -31 M-22 -28 L-13 -28 M21 -32 L13 -31 M22 -28 L13 -28" stroke="#5C5043" stroke-width="1.2"/>
-            </g>
-
-            <!-- Hand-inked owner line & flourish -->
-            <text x="160" y="408" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
-                  font-style="italic" font-size="14" fill="#5C5043">From the Library of</text>
-            <text x="160" y="442" text-anchor="middle" font-family="'Segoe Print', 'Kalam', Georgia, serif"
-                  font-size="22" font-weight="700" fill="#251F1B">Hehe</text>
-            <line x1="68" y1="452" x2="252" y2="452" stroke="#8C7B63" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <!-- Subtle birthday date mark at foot -->
+            <line x1="76" y1="452" x2="244" y2="452" stroke="#8C7B63" stroke-width="1.2" stroke-dasharray="3 2"/>
             <text x="160" y="482" text-anchor="middle" font-family="Georgia, serif" font-size="10.5"
                   letter-spacing="2" fill="#8C7B63">18 &middot; XII</text>
           </svg>
